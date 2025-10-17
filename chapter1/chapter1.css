@@ -1,0 +1,113 @@
+:root{
+  --bg:#fafafa;
+  --card:#ffffff;
+  --ink:#111;
+  --muted:#6b7280;
+  --brand:#ef4444;
+  --ring:#e5e7eb;
+  --radius:18px;
+  --shadow:0 8px 20px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-header{
+  position:sticky; top:0; z-index:10;
+  background:var(--bg);
+  padding:14px 16px;
+  border-bottom:1px solid var(--ring);
+}
+.app-header h1{
+  margin:0;
+  font-size:1.25rem;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+.container{
+  max-width:640px;
+  margin:16px auto;
+  padding:0 12px 24px;
+}
+
+.quiz-list{
+  list-style:none;
+  margin:0; padding:0;
+  display:grid;
+  gap:12px;
+}
+
+/* Works for <a class="quiz-item"> */
+.quiz-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 16px;
+  background:var(--card);
+  border-radius:var(--radius);
+  border:1px solid var(--ring);
+  box-shadow:var(--shadow);
+  user-select:none;
+  transition:transform .05s ease, box-shadow .15s ease, border-color .15s ease;
+  outline:none;
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.quiz-item:active{ transform:scale(.99) }
+.quiz-item:focus-visible{ border-color:var(--brand) }
+
+.label{
+  font-size:1.125rem;
+  font-weight:600;
+}
+
+.badge{
+  display:inline-grid;
+  place-items:center;
+  width:44px; height:44px;
+  border-radius:999px;
+  border:2px solid var(--brand);
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+@media (max-width:360px){
+  .label{ font-size:1rem }
+  .badge{ width:40px; height:40px; font-size:1rem }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .quiz-item{ transition:none }
+}
+.back-box {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.back-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #eee;
+  border: 2px solid #900;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: #fdd;
+}
